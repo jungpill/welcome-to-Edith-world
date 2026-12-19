@@ -125,6 +125,7 @@ const ProjectWrapper = styled.div`
     
     @media(max-width: 1200px){
         align-items: center;
+        margin-left: 0;
     }
 `
 
@@ -137,6 +138,10 @@ const Content = styled.div`
 
     @media(max-width: 1200px) {
         gap: 0;
+    }
+
+    @media(max-width: 900px) {
+        grid-template-columns: 1fr;
     }
 `
 
@@ -162,6 +167,9 @@ const Card = styled.button`
     background-color: #f0f0f0;
   }
 
+  @media(max-width: 1200px) {
+    width: 100%;
+  }
 `;
 
 const Title = styled.h2`

@@ -5,4 +5,7 @@ export const sizes = {
     desktop: '1440px',
     desktopLarge: '2560px',
   };
-  
+
+// 지원하지 않는 화면: 태블릿(768px) 미만이거나, 가로로 눕힌 휴대폰
+export const unsupportedMedia =
+    '(max-width: 767px), (max-height: 500px) and (orientation: landscape) and (pointer: coarse)';

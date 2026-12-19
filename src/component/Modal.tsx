@@ -80,4 +80,14 @@ const ModalWrapper = styled.div<{visible: boolean}>`
     width: 40%;
     border-radius: 10px;
     padding: 20px;
+    box-sizing: border-box;
+
+    @media(max-width: 1199px) {
+        width: 70%;
+    }
+
+    @media(max-width: 1023px) and (orientation: portrait) {
+        width: 85%;
+        height: 70%;
+    }
 `

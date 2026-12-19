@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import image from '../../assets/webp/사진 푸른배경.webp'
+import image from '../../assets/jy_profile.png'
 
 const ProfileImage = () => {
 

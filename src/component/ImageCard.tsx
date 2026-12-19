@@ -22,8 +22,8 @@ const ImageCardContainer = styled.div`
     height: 15rem;
 
     @media(max-width: 1200px) {
-        width: 200px;
-        height: 200px;
+        height: auto;
+        aspect-ratio: 4 / 3;
     }
 `
 

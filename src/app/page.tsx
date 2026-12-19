@@ -1,6 +1,6 @@
 import styled from 'styled-components'
 import Image from 'next/image';
-import gitImage from "../assets/test.gif";
+import miniroomImage from "../assets/main_miniroom.gif";
 
 export const metadata = {
     title: '박지윤 포트폴리오',
@@ -29,7 +29,7 @@ const Page = () => {
                 ))}
             </TextContainer>
 
-            <Image src={gitImage} alt="test" style={{width: '90%', height: '75%', marginTop: '2%'}}/>
+            <MainImage src={miniroomImage} alt="싸이월드 미니룸 일러스트"/>
 
             <BalloonWrap>
                 <Balloon>
@@ -67,6 +67,19 @@ const BodyContainer = styled.div`
             opacity: 1;
             transform: translateX(0);
         }
+    }
+`
+
+const MainImage = styled(Image)`
+    width: 90%;
+    height: 75%;
+    margin-top: 2%;
+
+    /* 세로 모드 패드: 잘리거나 늘어나지 않게 원본 비율 유지 */
+    @media(max-width: 1023px) and (orientation: portrait) {
+        width: 95%;
+        height: auto;
+        margin-top: 1.5rem;
     }
 `
 

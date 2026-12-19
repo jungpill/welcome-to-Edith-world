@@ -126,6 +126,11 @@ const Text = styled.div`
   white-space: normal;
   text-align: justify;
   margin: 3% 0 0 2%;
+
+  /* 좁은 패드 화면에서 양쪽 정렬로 단어 사이가 벌어지는 것 방지 */
+  @media(max-width: 1023px) {
+    text-align: left;
+  }
 `;
 
 const MarginSpan = styled.span`

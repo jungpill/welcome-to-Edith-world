@@ -9,6 +9,8 @@ import Image from "next/image";
 import StyledComponentsRegistry from "@/utils/StyledComponentsRegistry";
 import MyProfile from "@/component/myProfile/MyProfile";
 import Header from '@/component/myProfile/Header'
+import UnsupportedNotice from '@/component/UnsupportedNotice'
+import { unsupportedMedia } from '@/styles/BreakPoints'
 
 export const metadata: Metadata = {
     // URL이 변경될 때마다 업데이트되는 메타데이터의 기본 URL을 설정 
@@ -68,6 +70,7 @@ const Layout = ({ children }: { readonly children: React.ReactNode }) => {
         <body>
         
          <StyledComponentsRegistry>
+        <UnsupportedNotice/>
         <LayoutContainer>
             <DownloadButton/>
             <MusicBar/>
@@ -76,10 +79,12 @@ const Layout = ({ children }: { readonly children: React.ReactNode }) => {
                 <Header/>
                 <MyProfile/>
             </ProfileLayout>
+            <Spine>
                 <LingImage src={Ling} alt="Ling" style={{ top: '20%',  }} />
                 <LingImage src={Ling} alt="Ling" style={{ top: '25%',  }} />
                 <LingImage src={Ling} alt="Ling" style={{ top: '70%',  }} />
                 <LingImage src={Ling} alt="Ling" style={{ top: '75%',  }} />
+            </Spine>
                 <RightPanelArea>
                     <BackGroundgray>
                         <ScrollArea>
@@ -113,6 +118,15 @@ const LayoutContainer = styled.div`
     align-items: center;
     justify-content: center;
 
+    /* 태블릿(패드)까지는 같은 UI를 유지하며 축소 */
+    @media(max-width: 1399px) {
+        min-width: 768px;
+    }
+
+    /* 모바일에서는 안내 화면만 보이도록 본 화면 숨김 */
+    @media ${unsupportedMedia} {
+        display: none;
+    }
 `
 
 const ContentContainer = styled.div`
@@ -131,6 +145,18 @@ const ContentContainer = styled.div`
 
     @media(max-width: 1399px) {
         height: 90%;
+    }
+
+    /* 태블릿: 오른쪽 탭/뮤직바 자리를 남기고 왼쪽으로 붙임 */
+    @media(max-width: 1199px) {
+        width: calc(100% - 7.5rem);
+        margin-right: 5.5rem;
+        padding: 14px;
+    }
+
+    @media(max-width: 1023px) and (orientation: portrait) {
+        height: 85%;
+        margin-top: 3rem;
     }
 `
 
@@ -151,9 +177,10 @@ const RightPanelArea = styled.div`
     width: 70%;
     align-items: center;
 
-    @media(max-width: 1390px) {
-        width: 100%;   
-        
+    @media(max-width: 1399px) {
+        width: auto;
+        flex: 1;
+        min-width: 0;
     }
 `
 
@@ -188,18 +215,29 @@ const ProfileLayout = styled.div`
     position: relative;
 
     @media(max-width: 1399px) {
-        min-width: 400px;
+        width: 34%;
+        min-width: 0;
+        flex-shrink: 0;
     }
+
+    @media(max-width: 1023px) {
+        width: 40%;
+    }
+`
+
+/* 프로필과 오른쪽 패널 사이의 경계선. 링이 항상 두 패널 사이에 오도록 기준점 역할 */
+const Spine = styled.div`
+    position: relative;
+    align-self: stretch;
+    width: 0;
+    flex-shrink: 0;
+    z-index: 999;
 `
 
 const LingImage = styled(Image)`
     position: absolute;
-    left: 27.8%;
+    left: -1.5rem;
     width: 3rem;
     height: 3.7rem;
     z-index: 999;
-
-    @media(max-width: 1200px) {
-        left: 39.5%;
-    }
 `
