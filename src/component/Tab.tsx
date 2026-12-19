@@ -22,7 +22,7 @@ const Tab = () => {
             </Link>
 
             <Link href="/project">
-                <Item data-type="Project" $isActive={'/project' === pathname}>프로젝트</Item>
+                <Item data-type="Project" $isActive={'/project' === pathname}>경험</Item>
             </Link>
 
             <Link href="/guest-book">

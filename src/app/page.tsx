@@ -11,7 +11,7 @@ export const metadata = {
 
 const Page = () => {
 
-    const text = "지윤입니다.";
+    const text = "안녕하세요 제 이름은 박지윤입니다 ㅎㅎㅎㅎㅎㅎ.";
 
     return(
         <BodyContainer>
@@ -73,7 +73,7 @@ const BodyContainer = styled.div`
 
 const MainImage = styled(Image)`
     width: 90%;
-    height: 75%;
+    height: 85%;
     margin-top: 2%;
 
     /* 세로 모드 패드: 잘리거나 늘어나지 않게 원본 비율 유지 */
@@ -94,6 +94,7 @@ const Letter = styled.h1`
     transform: translateY(5px);
     animation: letterIn 0.5s ease forwards;
     animation-delay: var(--d);
+    margin: 0 0 0 0;
 
     @keyframes letterIn {
         to {
