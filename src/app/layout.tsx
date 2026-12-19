@@ -144,12 +144,12 @@ const ContentContainer = styled.div`
     justify-content: center;
     padding: 20px;
     width: 85%;
-    height: 97%;
+    height: 87%;
     background-color: skyblue;
     box-sizing: border-box;
 
     @media(max-width: 1399px) {
-        height: 90%;
+        height: 80%;
     }
 
     /* 태블릿: 오른쪽 탭/뮤직바 자리를 남기고 왼쪽으로 붙임 */
