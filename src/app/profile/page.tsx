@@ -91,9 +91,13 @@ const Page = () => {
                 <section aria-labelledby="education-title">
                     <Title as="h3" id="education-title">교육</Title>
                     <div>
-                        <SubTitle as="h4">성결대학교</SubTitle>
-                        <Content>졸업 | 대학교(학사)</Content>
-                        <Content>컴퓨터공학과</Content>
+                        <SubTitle as="h4">중앙대학교</SubTitle>
+                        <Content>재학 | 대학원(석사)</Content>
+                        <Content>미디어 커뮤니케이션학과</Content>                  
+                        
+                        <SubTitle as="h4">중부대학교</SubTitle>
+                        <Content>졸업 | 대학(학사)</Content>
+                        <Content>연극영화과</Content>     
                     </div>
                 </section>
 

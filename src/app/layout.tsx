@@ -122,6 +122,12 @@ const LayoutContainer = styled.div`
         min-width: 768px;
     }
 
+    /* 세로 패드: 위쪽은 뮤직바·이력서 버튼 자리, 나머지는 여백을 균등하게 */
+    @media ${tabletPortraitMedia} {
+        padding: 6rem 1.5rem 1.5rem;
+        box-sizing: border-box;
+    }
+
     /* 모바일에서는 안내 화면만 보이도록 본 화면 숨김 */
     @media ${unsupportedMedia} {
         display: none;
@@ -153,11 +159,12 @@ const ContentContainer = styled.div`
         padding: 14px;
     }
 
-    /* 세로 패드: 프로필(위) / 콘텐츠(아래)로 쌓기 */
+    /* 세로 패드: 다이어리(좌우) 대신 한 장짜리 페이지로 */
     @media ${tabletPortraitMedia} {
         flex-direction: column;
-        height: 88%;
-        margin-top: 3rem;
+        width: 100%;
+        height: 100%;
+        margin: 0;
     }
 `
 
@@ -169,6 +176,16 @@ const BackGroundgray = styled.div`
     background-color: #F2F2F2;
     border: 1px solid black;
     overflow: hidden;
+
+    /* 세로 패드: 위 프로필 영역과 이어지는 하나의 패널 아래쪽 */
+    @media ${tabletPortraitMedia} {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        border-top: none;
+        border-radius: 0 0 30px 30px;
+        box-sizing: border-box;
+    }
 `
 
 const RightPanelArea = styled.div`
@@ -184,9 +201,12 @@ const RightPanelArea = styled.div`
         min-width: 0;
     }
 
+    /* 세로 패드: 탭을 콘텐츠 위 가로 메뉴로 */
     @media ${tabletPortraitMedia} {
         width: 100%;
         min-height: 0;
+        flex-direction: column-reverse;
+        align-items: stretch;
     }
 `
 
@@ -230,10 +250,14 @@ const ProfileLayout = styled.div`
         width: 40%;
     }
 
+    /* 세로 패드: 하나의 패널 위쪽 */
     @media ${tabletPortraitMedia} {
         width: 100%;
-        height: 30%;
+        height: 28%;
         justify-content: flex-end;
+        padding-bottom: 0;
+        border-bottom: none;
+        border-radius: 30px 30px 0 0;
     }
 `
 
@@ -245,10 +269,9 @@ const Spine = styled.div`
     flex-shrink: 0;
     z-index: 999;
 
-    /* 세로 패드: 위아래 패널 사이 가로 경계선 */
+    /* 세로 패드: 한 페이지 레이아웃이라 링 불필요 */
     @media ${tabletPortraitMedia} {
-        width: auto;
-        height: 0;
+        display: none;
     }
 `
 
@@ -259,11 +282,4 @@ const LingImage = styled(Image)`
     width: 3rem;
     height: 3.7rem;
     z-index: 999;
-
-    /* 세로 패드: 링을 눕혀서 위아래 패널을 잇도록 */
-    @media ${tabletPortraitMedia} {
-        top: -1.85rem;
-        left: var(--pos);
-        transform: rotate(90deg);
-    }
 `

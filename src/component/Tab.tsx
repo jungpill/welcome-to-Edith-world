@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "styled-components";
-import { sizes } from "../styles/BreakPoints";
+import { sizes, tabletPortraitMedia } from "../styles/BreakPoints";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -52,6 +52,21 @@ const TabContainer = styled.ul`
         transform: translateX(0);
         right: -2.5rem;
     }
+
+    /* 세로 패드: 프로필과 콘텐츠 사이 가로 탭 메뉴 */
+    @media ${tabletPortraitMedia} {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        min-height: 0;
+        padding: 0.9rem 0.75rem 0;
+        box-sizing: border-box;
+        background-color: #F2F2F2;
+        border-left: 1px solid black;
+        border-right: 1px solid black;
+    }
 `
 
 const Item = styled.li<{$isActive: boolean}>`
@@ -66,6 +81,11 @@ const Item = styled.li<{$isActive: boolean}>`
   border-radius: 5px;
   font-size: 0.9rem;
   padding: 5px;
+
+  @media ${tabletPortraitMedia} {
+    margin-bottom: 0;
+    padding: 5px 1.4rem;
+  }
 
   &:hover {
     background-color: skyblue;

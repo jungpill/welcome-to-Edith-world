@@ -9,7 +9,7 @@ import next from '../assets/webp/next.webp'
 import play from '../assets/webp/play.webp'
 import { tracks } from "../assets/music/index";
 import WarnModal from "./WarnModal";
-import { sizes } from "../styles/BreakPoints";
+import { sizes, tabletPortraitMedia } from "../styles/BreakPoints";
 
 const MusicBar = () => {
   const [active, setActive] = useState(false);
@@ -226,6 +226,13 @@ const MusicBarContainer = styled(motion.div)`
     right: 0;
     width: 8rem;
     font-size: 8px;
+  }
+
+  /* 세로 패드: 페이지 위 왼쪽 상단 */
+  @media ${tabletPortraitMedia} {
+    top: 0.4rem;
+    left: 1.5rem;
+    right: auto;
   }
 `;
 

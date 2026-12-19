@@ -2,6 +2,7 @@
 
 import styled from "styled-components";
 import { FaArrowDown } from 'react-icons/fa';
+import { tabletPortraitMedia } from "../styles/BreakPoints";
 
 const DownloadButton = () => {
 
@@ -31,6 +32,12 @@ const Container = styled.div`
     top: 0;
     font-size: 8px;
     z-index: 1002;
+
+    /* 세로 패드: 페이지 위 오른쪽 상단 (뮤직바와 높이 맞춤) */
+    @media ${tabletPortraitMedia} {
+        top: 1.2rem;
+        right: 1.5rem;
+    }
 `;
 
 const SubmitButton = styled.a`
