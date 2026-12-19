@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import image from '../../assets/jy_profile.png'
+import { tabletPortraitMedia } from '../../styles/BreakPoints'
 
 const ProfileImage = () => {
 
@@ -18,6 +19,13 @@ const ProfileImageWrapper = styled.div`
 
      @media(max-width: 1200px) {
         height: 50%;
+    }
+
+    @media ${tabletPortraitMedia} {
+        width: auto;
+        height: 100%;
+        aspect-ratio: 3 / 4;
+        flex-shrink: 0;
     }
 `
 

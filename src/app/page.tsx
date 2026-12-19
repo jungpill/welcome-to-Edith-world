@@ -1,6 +1,7 @@
 import styled from 'styled-components'
 import Image from 'next/image';
 import miniroomImage from "../assets/main_miniroom.gif";
+import { tabletPortraitMedia } from "../styles/BreakPoints";
 
 export const metadata = {
     title: '박지윤 포트폴리오',
@@ -76,7 +77,7 @@ const MainImage = styled(Image)`
     margin-top: 2%;
 
     /* 세로 모드 패드: 잘리거나 늘어나지 않게 원본 비율 유지 */
-    @media(max-width: 1023px) and (orientation: portrait) {
+    @media ${tabletPortraitMedia} {
         width: 95%;
         height: auto;
         margin-top: 1.5rem;

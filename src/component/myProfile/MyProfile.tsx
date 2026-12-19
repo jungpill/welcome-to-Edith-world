@@ -2,6 +2,7 @@ import styled from "styled-components"
 import ProfileImageWrapper from './ProfileImage'
 import Info from "./Info"
 import EmotionDropdown from "../Dropdown"
+import { tabletPortraitMedia } from "../../styles/BreakPoints"
 
 const MyProfile = () => {
 
@@ -9,8 +10,10 @@ const MyProfile = () => {
         <MyProfileContainer>
             <Wrapper>
             <ProfileImageWrapper/>
-            <EmotionDropdown/>
-            <Info/>
+            <Details>
+                <EmotionDropdown/>
+                <Info/>
+            </Details>
             </Wrapper>
         </MyProfileContainer>
     )
@@ -28,6 +31,11 @@ const MyProfileContainer = styled.div`
     align-items: center;
     box-sizing: border-box;
     justify-content: center;
+
+    @media ${tabletPortraitMedia} {
+        width: 95%;
+        height: calc(100% - 2.6rem);
+    }
 `
 
 const Wrapper = styled.div`
@@ -39,4 +47,25 @@ const Wrapper = styled.div`
     padding: 10px;
     align-items: center;
     flex-direction: column;
+
+    /* 세로 패드: 사진(왼쪽) + 정보(오른쪽) 가로형 카드 */
+    @media ${tabletPortraitMedia} {
+        flex-direction: row;
+        gap: 1.5rem;
+        height: 100%;
+        box-sizing: border-box;
+    }
+`
+
+/* 데스크톱에서는 레이아웃에 영향 없음(display: contents) */
+const Details = styled.div`
+    display: contents;
+
+    @media ${tabletPortraitMedia} {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        flex-direction: column;
+        justify-content: center;
+    }
 `

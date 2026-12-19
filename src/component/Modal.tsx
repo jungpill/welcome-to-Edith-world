@@ -5,6 +5,7 @@ import styled from "styled-components";
 import { createPortal } from "react-dom";
 import useOutsideClick from "../hook/UseOutSideClick";
 import close from '../../src/assets/webp/close.webp'
+import { tabletPortraitMedia } from "../styles/BreakPoints";
 
 
 type ModalProps = {
@@ -86,7 +87,7 @@ const ModalWrapper = styled.div<{visible: boolean}>`
         width: 70%;
     }
 
-    @media(max-width: 1023px) and (orientation: portrait) {
+    @media ${tabletPortraitMedia} {
         width: 85%;
         height: 70%;
     }

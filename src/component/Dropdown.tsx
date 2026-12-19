@@ -3,6 +3,7 @@
 import { useState,useRef, useEffect } from 'react';
 import styled from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
+import { tabletPortraitMedia } from '../styles/BreakPoints';
 
 const emotions = [
   { emoji: '😊', label: '행복' },
@@ -75,6 +76,12 @@ const Wrapper = styled.div`
   align-items: center;
   width: 90%;
   margin-top: 1rem;
+
+  @media ${tabletPortraitMedia} {
+    width: 100%;
+    margin-top: 0;
+    box-sizing: border-box;
+  }
 `;
 
 const Label = styled.span`

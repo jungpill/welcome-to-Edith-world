@@ -10,7 +10,7 @@ import StyledComponentsRegistry from "@/utils/StyledComponentsRegistry";
 import MyProfile from "@/component/myProfile/MyProfile";
 import Header from '@/component/myProfile/Header'
 import UnsupportedNotice from '@/component/UnsupportedNotice'
-import { unsupportedMedia } from '@/styles/BreakPoints'
+import { unsupportedMedia, tabletPortraitMedia } from '@/styles/BreakPoints'
 
 export const metadata: Metadata = {
     // URL이 변경될 때마다 업데이트되는 메타데이터의 기본 URL을 설정 
@@ -80,10 +80,9 @@ const Layout = ({ children }: { readonly children: React.ReactNode }) => {
                 <MyProfile/>
             </ProfileLayout>
             <Spine>
-                <LingImage src={Ling} alt="Ling" style={{ top: '20%',  }} />
-                <LingImage src={Ling} alt="Ling" style={{ top: '25%',  }} />
-                <LingImage src={Ling} alt="Ling" style={{ top: '70%',  }} />
-                <LingImage src={Ling} alt="Ling" style={{ top: '75%',  }} />
+                {['20%', '25%', '70%', '75%'].map((pos) => (
+                    <LingImage key={pos} src={Ling} alt="Ling" style={{ '--pos': pos } as React.CSSProperties} />
+                ))}
             </Spine>
                 <RightPanelArea>
                     <BackGroundgray>
@@ -154,8 +153,10 @@ const ContentContainer = styled.div`
         padding: 14px;
     }
 
-    @media(max-width: 1023px) and (orientation: portrait) {
-        height: 85%;
+    /* 세로 패드: 프로필(위) / 콘텐츠(아래)로 쌓기 */
+    @media ${tabletPortraitMedia} {
+        flex-direction: column;
+        height: 88%;
         margin-top: 3rem;
     }
 `
@@ -181,6 +182,11 @@ const RightPanelArea = styled.div`
         width: auto;
         flex: 1;
         min-width: 0;
+    }
+
+    @media ${tabletPortraitMedia} {
+        width: 100%;
+        min-height: 0;
     }
 `
 
@@ -223,6 +229,12 @@ const ProfileLayout = styled.div`
     @media(max-width: 1023px) {
         width: 40%;
     }
+
+    @media ${tabletPortraitMedia} {
+        width: 100%;
+        height: 30%;
+        justify-content: flex-end;
+    }
 `
 
 /* 프로필과 오른쪽 패널 사이의 경계선. 링이 항상 두 패널 사이에 오도록 기준점 역할 */
@@ -232,12 +244,26 @@ const Spine = styled.div`
     width: 0;
     flex-shrink: 0;
     z-index: 999;
+
+    /* 세로 패드: 위아래 패널 사이 가로 경계선 */
+    @media ${tabletPortraitMedia} {
+        width: auto;
+        height: 0;
+    }
 `
 
 const LingImage = styled(Image)`
     position: absolute;
+    top: var(--pos);
     left: -1.5rem;
     width: 3rem;
     height: 3.7rem;
     z-index: 999;
+
+    /* 세로 패드: 링을 눕혀서 위아래 패널을 잇도록 */
+    @media ${tabletPortraitMedia} {
+        top: -1.85rem;
+        left: var(--pos);
+        transform: rotate(90deg);
+    }
 `

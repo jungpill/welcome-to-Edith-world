@@ -4,6 +4,7 @@ import styled from "styled-components";
 import { useEffect } from 'react'
 import { axiosInstance } from "../../api/axios";
 import { useGuestBookStore } from "../../store/useGuestBookStore";
+import { tabletPortraitMedia } from "../../styles/BreakPoints";
 
 const MyProfileHeader = () => {
 
@@ -67,6 +68,10 @@ const HeaderWrapper = styled.div`
 
     @media(max-width: 1399px) {
         top: 1%;
+    }
+
+    @media ${tabletPortraitMedia} {
+        top: 0.3rem;
     }
 `
 

@@ -140,7 +140,8 @@ const Content = styled.div`
         gap: 0;
     }
 
-    @media(max-width: 900px) {
+    /* 좁은 가로 화면(두 칸 다이어리)에서는 카드 한 줄에 하나 */
+    @media(max-width: 900px) and (orientation: landscape) {
         grid-template-columns: 1fr;
     }
 `
