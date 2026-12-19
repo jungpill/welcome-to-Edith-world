@@ -3,14 +3,14 @@ import Image from 'next/image';
 import gitImage from "../assets/test.gif";
 
 export const metadata = {
-    title: '이정필 포트폴리오',
+    title: '박지윤 포트폴리오',
     description: '싸이월드를 오마주해 만든 포트폴리오 입니다.',
-    keywords: ['web developer', 'frontend developer', 'react', 'nextjs', 'typescript', 'javascript', 'html', 'css', 'styled-components', 'portfolio', '이정필'],
+    keywords: ['web developer', 'frontend developer', 'react', 'nextjs', 'typescript', 'javascript', 'html', 'css', 'styled-components', 'portfolio', '박지윤'],
 }
 
 const Page = () => {
 
-    const text = "문제를 직접 찾고 해결하는 인프라 엔지니어 이정필 입니다";
+    const text = "지윤입니다.";
 
     return(
         <BodyContainer>

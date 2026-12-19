@@ -16,8 +16,8 @@ export const metadata: Metadata = {
     // SEO영향이라기 보단 데이터를 정확히 읽도록 보장
     metadataBase: new URL('https://portfolio-migration-next.vercel.app/'),
     title: {
-        default: '이정필 포트폴리오',
-        template: '%s | 이정필 포트폴리오',
+        default: '박지윤 포트폴리오',
+        template: '%s | 박지윤 포트폴리오',
     },
     description: '싸이월드를 오마주해 만든 포트폴리오 입니다.',
 
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
         google: "GOOGLE_SITE_VERIFICATION_CODE",
     },
 
-    keywords: ["web developer", "frontend developer", "react", "nextjs", "typescript", "javascript", "html", "css", "styled-components", "portfolio", "이정필"],
+    keywords: ["web developer", "frontend developer", "react", "nextjs", "typescript", "javascript", "html", "css", "styled-components", "portfolio", "박지윤"],
 }
 
 const Layout = ({ children }: { readonly children: React.ReactNode }) => {

@@ -11,19 +11,19 @@ import Nginx from '../../assets/icon_nginx.png'
 
 export const metadata: Metadata = {
     title: "프로필",
-    description: "이정필의 기술 스택, 경력, 교육 이력을 소개하는 페이지입니다.",
+    description: "박지윤의 기술 스택, 경력, 교육 이력을 소개하는 페이지입니다.",
     alternates: {
         canonical: "/profile",
     },
     openGraph: {
-        title: "프로필 | 이정필 포트폴리오",
+        title: "프로필 | 박지윤 포트폴리오",
         description: "기술 스택, 경력, 교육 이력",
         url: "/profile",
         images: [{
             url: "/favicon.ico",
             width: 1200,
             height: 630,
-            alt: "프로필 | 이정필 포트폴리오"
+            alt: "프로필 | 박지윤 포트폴리오"
         }]
     },
 }

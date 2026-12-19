@@ -11,12 +11,12 @@ const PortFolio = () => {
 
     return(
         <JaychisContainer>
-            <img src = {PortFolioImg.src} width='100%' height='50%' style = {{marginTop: '1rem'}} alt = '이정필 포트폴리오 이미지'/>
+            <img src = {PortFolioImg.src} width='100%' height='50%' style = {{marginTop: '1rem'}} alt = '박지윤 포트폴리오 이미지'/>
             <Title>
                 프로젝트명
             </Title>
             <Content>
-                이정필 포트폴리오
+                박지윤 포트폴리오
             </Content>
             <Wrapper>
                 <Wrapper>

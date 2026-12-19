@@ -8,7 +8,7 @@ export const metadata: Metadata = {
         canonical: "/guest-book",
     },
     openGraph: {
-        title: "방명록 | 이정필 포트폴리오",
+        title: "방명록 | 박지윤 포트폴리오",
         description: "방문자 메시지 및 댓글",
         url: "/guest-book",
     },

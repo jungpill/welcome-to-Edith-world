@@ -5,7 +5,7 @@ const ProfileImage = () => {
 
     return(
         <ProfileImageWrapper>
-            <StyledImage src = {image.src} alt = '이정필 프로필 사진'/>
+            <StyledImage src = {image.src} alt = '박지윤 프로필 사진'/>
         </ProfileImageWrapper>
     )
 }

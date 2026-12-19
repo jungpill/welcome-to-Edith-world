@@ -11,11 +11,10 @@ const Info = () => {
     return(
         <InfoContainer>
             <InfoUl>
-                <InfoLi><StyledImage src = {call.src} alt = '전화 아이콘'/> 010-5628-7623</InfoLi>
+                <InfoLi><StyledImage src = {call.src} alt = '전화 아이콘'/> 010-4886-6647</InfoLi>
                 <InfoLi><StyledImage src = {email.src} alt = '이메일 아이콘'/> wjdvlf99@naver.com</InfoLi>
-                <InfoLi><StyledImage src = {home.src} alt = '집 아이콘'/> 경기도 안양시 석수동</InfoLi>
-                <InfoLi><CgProfile style={{width: '20px', height: '20px', marginRight: '1%'}}/> 1999.06.18 (만 27세)</InfoLi>
-                <a href = 'https://github.com/jungpill' target="_blank" rel="noreferrer"><InfoLi><StyledImage src = {github.src} alt = '깃허브 아이콘'/> https://github.com/jungpill</InfoLi></a>
+                <InfoLi><StyledImage src = {home.src} alt = '집 아이콘'/> 경기도 안양시 만안구</InfoLi>
+                <InfoLi><CgProfile style={{width: '20px', height: '20px', marginRight: '1%'}}/> 2001.10.09 (만 25세)</InfoLi>
             </InfoUl>
         </InfoContainer>
     )
